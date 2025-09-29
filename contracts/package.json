@@ -3,7 +3,7 @@
   "private": true,
   "license": "BUSL-1.1",
   "scripts": {
-    "build": "./build_and_test.mjs compile \"$@\" && $npm_execpath postBuild",
+    "build": "node init && ./build_and_test.mjs compile \"$@\" && $npm_execpath postBuild",
     "postBuild": "find . \\( -path \"*/debug_info/package.json\" -o -path \"*/debug_info/*/package.json\" \\) -type f -delete",
     "test": "./build_and_test.mjs test \"$@\" && $npm_execpath postBuild"
   },
